@@ -1,4 +1,6 @@
-# Hardware documentation
+---
+title: "Hardware documentation"
+---
 
 This section collects all the information about the hardware and the OEM firmware of the supported devices, collected either through the various documents available on the internet or by reverse engineering.
 
@@ -22,14 +24,14 @@ This table provides a glance on the underlying hardware of each of the supported
 
 ### Device documentation
 
-* [MD-380(G) and MD-390(G)](hardware/md380.md)
-* [MD-UV380(G)](hardware/mduv380.md)
-* [MD-9600 (G)](hardware/md9600.md)
-* [GD-77 and DM-1801](hardware/gd77.md)
-* [Yaesu FT2D](hardware/ft2d.md)
-* [Ailunce HD1](hardware/hd1.md)
-* [Anytone UV878](hardware/uv878.md)
-* [LILYGO T-TWR Plus](hardware/ttwrplus.md)
-* [Radtel RT-4D](hardware/rt4d.md)
-* [Connect Systems CS7000-M17 and CS7000-M17 Plus](hardware/cs7000.md)
-* [Retevis C62](hardware/c62.md)
+* [MD-380(G) and MD-390(G)](../../hardware/md380/)
+* [MD-UV380(G)](../../hardware/mduv380/)
+* [MD-9600 (G)](../../hardware/md9600/)
+* [GD-77 and DM-1801](../../hardware/gd77/)
+* [Yaesu FT2D](../../hardware/ft2d/)
+* [Ailunce HD1](../../hardware/hd1/)
+* [Anytone UV878](../../hardware/uv878/)
+* [LILYGO T-TWR Plus](../../hardware/ttwrplus/)
+* [Radtel RT-4D](../../hardware/rt4d/)
+* [Connect Systems CS7000-M17 and CS7000-M17 Plus](../../hardware/cs7000/)
+* [Retevis C62](../../hardware/c62/)

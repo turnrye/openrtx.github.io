@@ -1,4 +1,6 @@
-# Get in touch
+---
+title: "Get in touch"
+---
 
 ### News and updates
 We post our latest updates on our [Mastodon](https://mastodon.radio/@openrtx) and [X](https://x.com/OpenRtx) accounts.

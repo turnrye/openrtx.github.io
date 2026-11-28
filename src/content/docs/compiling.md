@@ -1,5 +1,6 @@
-# Building OpenRTX from sources
-
+---
+title: "Building OpenRTX from sources"
+---
 
 1. [Installing the basic tools](#_1-installing-the-basic-tools)
     - [Linux toolchain setup](#linux-toolchain-setup)
