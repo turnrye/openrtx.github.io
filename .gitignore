@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+# Written at build time by scripts/radios.mjs and scripts/community.mjs.
+public/flasher/
+public/community/

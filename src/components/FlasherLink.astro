@@ -1,0 +1,13 @@
+---
+// A link to the flasher, which lives at its own address (FLASHER_URL at build time).
+import { flasher } from '../home.ts';
+
+interface Props {
+  /** A place in the flasher, such as "#mod17". */
+  to?: string;
+}
+
+const { to = '' } = Astro.props;
+---
+
+<a href={new URL(to, flasher).href}><slot /></a>
