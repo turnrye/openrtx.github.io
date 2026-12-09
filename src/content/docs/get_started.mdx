@@ -1,0 +1,46 @@
+---
+title: Get started
+description: Put OpenRTX on your radio in a few minutes, from your browser.
+---
+
+import FlasherLink from '../../components/FlasherLink.astro';
+import { wiki } from '../../home.ts';
+
+Putting OpenRTX on a radio takes a few minutes and a USB cable. You can go back to the
+manufacturer's firmware the same way at any time.
+
+## 1. Check your radio
+
+Find your radio on the [supported radios](../supported_radios/) page. Radios in the
+newest release are the place to start; the others take a development build.
+
+## 2. Back up your codeplug
+
+Save your channels and settings with the manufacturer's software or a codeplug editor
+such as [qdmr](https://github.com/hmatuschek/qdmr). Flashing OpenRTX replaces only the
+firmware and leaves the codeplug in place, but a backup costs nothing.
+
+## 3. Flash OpenRTX
+
+Open the <FlasherLink>flasher</FlasherLink>, pick your radio and follow its steps. It shows
+how to put your radio in firmware upgrade mode, then writes the firmware straight from the
+browser. That needs Chrome, Edge or another Chromium-based browser; in any other browser,
+the flasher gives you the file and the command for the usual tool instead.
+
+## Which build to choose
+
+- **The newest release** is tested and holds only finished features. Choose it unless
+  you have a reason not to.
+- **The development build** is made from the latest code each time it changes. It has
+  the newest features and may have new bugs.
+
+The flasher offers both. Nightly files for flashing by hand are on
+[files.openrtx.org](https://files.openrtx.org/nightly/) and at
+[Phil DF5PMF's page](https://openrtx.schinken-radio.de/nightly/).
+
+## Next
+
+- How to use your radio, from the keys and menus to changing the codeplug, is in the <a href={wiki('user_guide')}>users' guide</a>.
+- [M17](../m17/m17/): talking digital voice on your radio.
+- [Get in touch](../get_in_touch/): questions, help and news, on Matrix, Discord and the
+  mailing lists.

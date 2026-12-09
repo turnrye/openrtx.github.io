@@ -143,3 +143,14 @@ export async function posts(): Promise<Post[]> {
     .filter((p): p is Post => p !== null)
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 }
+
+/**
+ * Where reference material for contributors lives: the wiki, once it is set up. Until
+ * then this is a placeholder that points at the page's current place on this site, so
+ * the links work today and move to the wiki by changing this one function.
+ *
+ * @param page the page's address under the site's top, such as 'compiling'.
+ */
+export function wiki(page: string): string {
+  return `${top}${page.replace(/^\/+|\/+$/g, '')}/`;
+}

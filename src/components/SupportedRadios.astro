@@ -1,0 +1,102 @@
+---
+// Every radio the flasher knows, in two tables: those with firmware in the newest release,
+// and those with development builds only. From the flasher's radios.json, as the home page's
+// radios are, so the two never disagree.
+import { flashUrl, latestRelease, m17Label, radios, top } from '../home.ts';
+
+/** Radios whose flashing steps are on a page of this site, by the flasher's id. */
+const FLASHING_PAGE: Record<string, string> = {
+  c62: 'hardware/c62/',
+  ttwrplus: 'hardware/ttwrplus/',
+};
+
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+const released = radios.filter((r) => r.inRelease).sort(byName);
+const upcoming = radios.filter((r) => !r.inRelease).sort(byName);
+---
+
+<div data-testid="supported-radios">
+  {
+    released.length > 0 && (
+      <>
+        <h2 id="in-the-release">In the {latestRelease?.id ?? 'newest'} release</h2>
+        <p>
+          These radios have firmware in the newest release
+          {latestRelease && (
+            <>
+              {' '}
+              (<a href={latestRelease.url}>{latestRelease.id}</a>)
+            </>
+          )}
+          . Each name opens the flasher at that radio.
+        </p>
+        <table data-testid="radios-released">
+          <thead>
+            <tr>
+              <th>Radio</th>
+              <th>Also sold as</th>
+              <th>M17</th>
+            </tr>
+          </thead>
+          <tbody>
+            {released.map((radio) => {
+              const m17 = m17Label(radio);
+              return (
+                <tr>
+                  <td>
+                    <a href={flashUrl(radio)}>{radio.name}</a>
+                  </td>
+                  <td>{radio.aka ?? ''}</td>
+                  <td>
+                    {m17.text}
+                    {radio.m17.guide && (
+                      <>
+                        {' '}
+                        (<a href={radio.m17.guide}>the mod</a>)
+                      </>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </>
+    )
+  }
+  {
+    upcoming.length > 0 && (
+      <>
+        <h2 id="in-development">In development</h2>
+        <p>
+          OpenRTX runs on these radios, but they are not in a release yet. They take a development build, and
+          some features may be missing.
+        </p>
+        <table data-testid="radios-upcoming">
+          <thead>
+            <tr>
+              <th>Radio</th>
+              <th>M17</th>
+              <th>How to flash</th>
+            </tr>
+          </thead>
+          <tbody>
+            {upcoming.map((radio) => (
+              <tr>
+                <td>{radio.name}</td>
+                <td>{m17Label(radio).text}</td>
+                <td>
+                  {FLASHING_PAGE[radio.id] ? (
+                    <a href={`${top}${FLASHING_PAGE[radio.id]}`}>Step by step</a>
+                  ) : (
+                    <a href={flashUrl(radio)}>In the flasher</a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )
+  }
+</div>

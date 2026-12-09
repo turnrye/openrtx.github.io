@@ -58,6 +58,8 @@ test('every page of the old website is in the sidebar, and the flasher is one li
     'binary_cps_format',
     'docrepository',
     'posts/2025-01-31-hackathon-before-fosdem',
+    'get_started',
+    'supported_radios',
     'compiling',
     'tests',
     'linux',
@@ -150,7 +152,7 @@ test('the home page leads with a photo, the radio’s own screen and figures cou
   await expect(flash).toHaveAttribute('href', list.flasher);
   await expect(hero.getByRole('link', { name: 'Is my radio supported?' })).toHaveAttribute(
     'href',
-    /dev_status\/$/,
+    /supported_radios\/$/,
   );
 });
 
@@ -223,4 +225,33 @@ test('the home page and a page of the guide load with no failed requests or cons
     await page.goto(address, { waitUntil: 'networkidle' });
   }
   expect(problems).toEqual([]);
+});
+
+test('the supported radios page lists the flasher’s radios, released ones leading into the flasher', async ({
+  page,
+}) => {
+  await page.goto('supported_radios/');
+  const released = page.getByTestId('radios-released');
+  const upcoming = page.getByTestId('radios-upcoming');
+  for (const radio of list.radios) {
+    if (radio.inRelease) {
+      await expect(released.getByRole('link', { name: radio.name, exact: true })).toHaveAttribute(
+        'href',
+        new RegExp(`^${list.flasher.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
+      );
+    } else {
+      await expect(upcoming, radio.name).toContainText(radio.name);
+    }
+  }
+});
+
+test('get started leads to the flasher and to the supported radios', async ({ page }) => {
+  await page.goto('get_started/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get started');
+  await expect(page.getByRole('link', { name: 'flasher', exact: true })).toHaveAttribute(
+    'href',
+    list.flasher,
+  );
+  await page.getByRole('link', { name: 'supported radios' }).first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Supported radios');
 });

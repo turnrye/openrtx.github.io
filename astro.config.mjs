@@ -79,6 +79,8 @@ export default defineConfig({
         {
           label: 'Users',
           items: [
+            { slug: 'get_started' },
+            { slug: 'supported_radios' },
             { slug: 'user_guide' },
             { slug: 'dev_status' },
             { slug: 'accessibility' },
