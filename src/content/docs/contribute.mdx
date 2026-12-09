@@ -3,6 +3,8 @@ title: Help improve this site
 description: How to fix a typo, add notes about your radio or send a photo, without programming.
 ---
 
+import { wiki } from '../../home.ts';
+
 Anyone can improve these pages. You do not need to know programming or any special tool.
 There are two ways, and both end with a maintainer looking over the change before it goes
 live. Every page is kept in one repository,
@@ -69,6 +71,11 @@ path is for a page at the top of `src/content/docs`; a page in a folder such as
 - When it is accepted, the site rebuilds by itself and the change is live a few minutes
   later.
 - Your GitHub name stays on the change.
+
+## Work on the firmware
+
+This page is about the website. To work on OpenRTX itself, start with the <a href={wiki('developers_guide')}>developers' guide</a>:
+how the firmware is put together, how to build it and how to send a change.
 
 ## Without a GitHub account
 
