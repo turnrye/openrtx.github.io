@@ -39,6 +39,8 @@ export default defineConfig({
   redirects: {
     '/md380_mods': `${base}m17/md380_mods/`,
     '/mduv380_mods': `${base}m17/mduv380_mods/`,
+    // The hackathon page became a news post.
+    '/hackathon': `${base}posts/2025-01-31-hackathon-before-fosdem/`,
   },
   integrations: [
     starlight({
@@ -109,11 +111,7 @@ export default defineConfig({
         {
           label: 'News',
           collapsed: true,
-          items: [
-            { slug: 'posts', label: 'All posts' },
-            { autogenerate: { directory: 'posts' } },
-            { slug: 'hackathon', label: 'Hackathon (Jan 31, before FOSDEM)' },
-          ],
+          items: [{ slug: 'posts', label: 'All posts' }, { autogenerate: { directory: 'posts' } }],
         },
         {
           label: 'Project',

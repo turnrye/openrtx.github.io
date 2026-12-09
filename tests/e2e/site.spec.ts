@@ -57,7 +57,7 @@ test('every page of the old website is in the sidebar, and the flasher is one li
     'm17/m17',
     'binary_cps_format',
     'docrepository',
-    'hackathon',
+    'posts/2025-01-31-hackathon-before-fosdem',
     'compiling',
     'tests',
     'linux',

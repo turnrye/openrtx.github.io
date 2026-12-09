@@ -1,5 +1,5 @@
 ---
-title: "OpenRTX Hackathon on Friday, Jan 31. just before FOSDEM"
+title: "OpenRTX hackathon before FOSDEM, 31 January 2025"
 ---
 
 We will hold an OpenRTX hackathon at Brussels Hackerspace on
