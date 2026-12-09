@@ -1,5 +1,6 @@
 ---
 title: "LILYGO T-TWR Plus"
+description: What the T-TWR Plus needs for OpenRTX, and how to flash it.
 ---
 
 ![T-TWR Plus](../_media/ttwrplus.jpg)
@@ -35,14 +36,6 @@ This version is not released yet and should come with a few improvements:
 
 OpenEdition devices come with an unprogrammed SA868S, even though you can also reprogram non-OpenEdition modules, these SKUs can show the manufacturer the size of the community interest towards this device.
 
-## Specifications
-
-* MCU: ESP32-S3-WROOM-1-N16R8
-* Baseband: SA868S
-* Display: 128x64 B/W OLED (SH1106)
-* GPS: L76K GNSS
-* RGB LED: WS2812C
-
 ## Flashing
 
 OpenRTX distributes releases for the T-TWR target in [UF2 format](https://github.com/microsoft/uf2).
@@ -63,25 +56,10 @@ If you power cycle your radio you should see a screen similar to this:
 If you connect your radio to a computer (Linux, Windows or macOS), you should see it appear as a USB block device. Drag the `openrtx_ttwrplus.uf2` file onto the device to flash the radio. Power off the radio by holding PWR (Volume +) button for 10 seconds and press the PWR button again to boot OpenRTX.
 Once the radio has been flashed at least once you can access again the tinyuf2 bootloader by pressing the BOOT (Volume -) button **right after** powering up the radio.
 
-## Flash Partitioning
+## More
 
-The flash is partitioned by the tinyuf2 bootloader.
-
-```
-# ESP-IDF Partition Table
-# Name,   Type, SubType, Offset,  Size, Flags
-# bootloader.bin,,          0x1000, 32K
-# partition table,,         0x8000, 4K
-```
-
-| Name    | Type | SubType | Offset   | Size   |
-|:-------:|:----:|:-------:|:--------:|:------:|
-| nvs     | data | nvs     | 0x9000   |    20K |
-| otadata | data | ota     | 0xe000   |     8K |
-| ota_0   | app  | ota_0   | 0x10000  |  2048K |
-| ota_1   | app  | ota_1   | 0x210000 |  2048K |
-| uf2     | app  | factory | 0x410000 |   256K |
-| ffat    | data | fat     | 0x450000 | 11968K |
+The [T-TWR Plus hardware notes](https://github.com/OpenRTX/OpenRTX/wiki/hardware-ttwrplus)
+cover the specifications and the flash layout.
 
 ## References
 
