@@ -13,10 +13,13 @@ const list = JSON.parse(
   radios: { id: string; name: string; inRelease: boolean }[];
 };
 
+/** The wiki's address, as astro.config.mjs reads WIKI_URL. */
+const WIKI = (process.env.WIKI_URL || 'https://github.com/OpenRTX/OpenRTX/wiki').replace(/\/+$/, '');
+
 test('every page says whose it is, the firmware’s licence, and which commit it was built from', async ({
   page,
 }) => {
-  for (const address of ['user_guide/', '', 'hardware/c62/']) {
+  for (const address of ['get_started/', '', 'hardware/c62/']) {
     await page.goto(address);
     const footer = page.getByTestId('site-licence');
     await expect(footer, address).toContainText('© OpenRTX contributors');
@@ -39,43 +42,43 @@ test('every page says whose it is, the firmware’s licence, and which commit it
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Credits');
 });
 
-test('every page of the old website is in the sidebar, and the flasher is one link away', async ({
+test('every page is in the sidebar, the developers’ material is a link to the wiki, and the flasher is one link away', async ({
   page,
 }) => {
-  await page.goto('user_guide/');
+  await page.goto('get_started/');
   const sidebar = page.locator('#starlight__sidebar');
-  // The old site's sidebar, its orphans, and the developers' guide's pages.
   for (const slug of [
-    'about',
-    'get_in_touch',
-    'posts',
-    'dev_status',
-    'user_guide',
-    'developers_guide',
-    'hardware/hardware',
-    'accessibility',
-    'm17/m17',
-    'binary_cps_format',
-    'docrepository',
-    'posts/2025-01-31-hackathon-before-fosdem',
     'get_started',
     'supported_radios',
-    'compiling',
-    'tests',
-    'linux',
-    'software',
-    'nvm',
-    'software_modes',
-    'coding_style',
-    'peripheral_table',
-    'rtxlink',
-    'website',
-    'at1846_registers',
+    'accessibility',
+    'm17/m17',
+    'hardware/c62',
+    'hardware/ttwrplus',
+    'posts',
+    'posts/2025-01-31-hackathon-before-fosdem',
+    'about',
+    'get_in_touch',
+    'contribute',
+    'credits',
   ]) {
     await expect(sidebar.locator(`a[href$="/${slug}/"]`), slug).toHaveCount(1);
   }
+  await expect(sidebar.locator(`a[href="${WIKI}/developers_guide"]`)).toHaveCount(1);
   await expect(sidebar.locator('a[href="https://github.com/OpenRTX/OpenRTX-external-docs"]')).toHaveCount(1);
   await expect(sidebar.getByRole('link', { name: 'Flash your radio' })).toHaveAttribute('href', list.flasher);
+});
+
+test('the address of a page that moved to the wiki redirects to it', async ({ request }) => {
+  for (const [address, wikiPage] of [
+    ['compiling/', 'compiling'],
+    ['developers_guide/', 'developers_guide'],
+    ['hardware/md380/', 'hardware-md380'],
+    ['m17/mduv380_mods/', 'm17-mduv380_mods'],
+    ['md380_mods/', 'm17-md380_mods'],
+  ]) {
+    const html = await (await request.get(address)).text();
+    expect(html, address).toContain(`url=${WIKI}/${wikiPage}`);
+  }
 });
 
 test('the old website’s files that are not pages are served where they were', async ({ request }) => {
@@ -99,24 +102,21 @@ test('the old website’s files that are not pages are served where they were', 
 test('an address of the old docsify site lands on the new page, at the heading it named', async ({
   page,
 }) => {
+  // The users' guide's newcomer half is Get started now; the firmware's README links here.
   await page.goto('#/user_guide?id=flashing-openrtx-to-your-radio');
-  await expect(page).toHaveURL(/\/user_guide\/#flashing-openrtx-to-your-radio$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Users guide');
+  await expect(page).toHaveURL(/\/get_started\/(#.*)?$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get started');
 
   await page.goto('#/hardware/ttwrplus');
   await expect(page).toHaveURL(/\/hardware\/ttwrplus\/$/);
   // The old folder name had capitals; addresses here do not.
   await page.goto('#/M17/m17?id=hardware-modifications');
   await expect(page).toHaveURL(/\/m17\/m17\/#hardware-modifications$/);
-  // The old site's own redirects, to the M17 folder, still lead there.
-  await page.goto('#/md380_mods');
-  await expect(page).toHaveURL(/\/m17\/md380_mods\/$/);
-  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
 });
 
 test('every page is edited where it is kept, in this repository', async ({ page }) => {
   for (const [address, file] of [
-    ['user_guide/', 'src/content/docs/user_guide.md'],
+    ['get_started/', 'src/content/docs/get_started.mdx'],
     ['hardware/c62/', 'src/content/docs/hardware/c62.md'],
     ['contribute/', 'src/content/docs/contribute.mdx'],
   ]) {
@@ -221,7 +221,7 @@ test('the home page and a page of the guide load with no failed requests or cons
   page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
-  for (const address of ['', 'user_guide/', 'hardware/c62/', 'm17/mduv380_mods/']) {
+  for (const address of ['', 'get_started/', 'supported_radios/', 'hardware/c62/', 'about/']) {
     await page.goto(address, { waitUntil: 'networkidle' });
   }
   expect(problems).toEqual([]);

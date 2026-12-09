@@ -17,6 +17,44 @@ const REPO = 'https://github.com/OpenRTX/openrtx.github.io';
 /** Where the flasher is. The radio cards on the home page link into it. */
 const FLASHER = process.env.FLASHER_URL || 'https://turnrye.github.io/openrtx-web-flasher/';
 
+/**
+ * Where the reference material for contributors lives. A placeholder until the wiki is set
+ * up: pages that moved there are linked and redirected to wikiPage() addresses under it.
+ */
+const WIKI = (process.env.WIKI_URL || 'https://github.com/OpenRTX/OpenRTX/wiki').replace(/\/+$/, '');
+
+/** A page of the wiki, by its old address on this site: 'hardware/md380' -> …/wiki/hardware-md380. */
+const wikiPage = (page) => `${WIKI}/${page.replace(/^\/+|\/+$/g, '').replaceAll('/', '-')}`;
+
+/** Pages that moved to the wiki; their old addresses redirect there. */
+const MOVED_TO_WIKI = [
+  'developers_guide',
+  'compiling',
+  'tests',
+  'linux',
+  'software',
+  'nvm',
+  'software_modes',
+  'coding_style',
+  'peripheral_table',
+  'rtxlink',
+  'binary_cps_format',
+  'at1846_registers',
+  'hardware/hardware',
+  'hardware/cs7000',
+  'hardware/ft2d',
+  'hardware/gd77',
+  'hardware/hd1',
+  'hardware/md380',
+  'hardware/md9600',
+  'hardware/mduv380',
+  'hardware/rt4d',
+  'hardware/uv878',
+  'm17/hw_mods',
+  'm17/md380_mods',
+  'm17/mduv380_mods',
+];
+
 /** The commit being built: BUILD_ID when CI gives it, otherwise the checked-out one. */
 function buildId() {
   if (process.env.BUILD_ID) return process.env.BUILD_ID.slice(0, 7);
@@ -37,8 +75,16 @@ export default defineConfig({
   // The old site's own redirect pages, to the M17 folder. Astro does not put the base in
   // front of a destination, so it is written in.
   redirects: {
-    '/md380_mods': `${base}m17/md380_mods/`,
-    '/mduv380_mods': `${base}m17/mduv380_mods/`,
+    ...Object.fromEntries(MOVED_TO_WIKI.map((page) => [`/${page}`, wikiPage(page)])),
+    // The old site's own redirect pages, for the M17 mods, now in the wiki.
+    '/md380_mods': wikiPage('m17/md380_mods'),
+    '/mduv380_mods': wikiPage('m17/mduv380_mods'),
+    // Split pages: what a newcomer needs stayed on the site under a new name.
+    '/user_guide': `${base}get_started/`,
+    '/dev_status': `${base}supported_radios/`,
+    // Pages that belong with something else.
+    '/docrepository': 'https://github.com/OpenRTX/OpenRTX-external-docs',
+    '/website': `${REPO}#readme`,
     // The hackathon page became a news post.
     '/hackathon': `${base}posts/2025-01-31-hackathon-before-fosdem/`,
   },
@@ -81,10 +127,8 @@ export default defineConfig({
           items: [
             { slug: 'get_started' },
             { slug: 'supported_radios' },
-            { slug: 'user_guide' },
-            { slug: 'dev_status' },
             { slug: 'accessibility' },
-            { label: 'M17', collapsed: true, items: [{ autogenerate: { directory: 'm17' } }] },
+            { slug: 'm17/m17' },
           ],
         },
         { label: 'Radios', collapsed: true, items: [{ autogenerate: { directory: 'hardware' } }] },
@@ -92,21 +136,8 @@ export default defineConfig({
           label: 'Developers',
           collapsed: true,
           items: [
-            // The developers' guide, then its pages in its own order, then the references.
-            { slug: 'developers_guide' },
-            { slug: 'compiling' },
-            { slug: 'tests' },
-            { slug: 'linux' },
-            { slug: 'software' },
-            { slug: 'nvm' },
-            { slug: 'software_modes' },
-            { slug: 'coding_style' },
-            { slug: 'peripheral_table' },
-            { slug: 'rtxlink' },
-            { slug: 'website' },
-            { slug: 'binary_cps_format' },
-            { slug: 'at1846_registers' },
-            { slug: 'docrepository' },
+            { label: "Developers' guide (wiki)", link: wikiPage('developers_guide') },
+            { label: 'Source code', link: 'https://github.com/OpenRTX/OpenRTX' },
             { label: 'OpenRTX-external-docs', link: 'https://github.com/OpenRTX/OpenRTX-external-docs' },
           ],
         },
@@ -131,6 +162,7 @@ export default defineConfig({
     define: {
       __BUILD_ID__: JSON.stringify(buildId()),
       __FLASHER_URL__: JSON.stringify(FLASHER.replace(/\/?$/, '/')),
+      __WIKI_URL__: JSON.stringify(WIKI),
     },
     plugins: [tailwindcss()],
   },

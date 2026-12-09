@@ -18,11 +18,11 @@ hackathons, and on open office-hours calls anyone can join.
 
 The firmware is designed top-down, for modularity, flexibility and performance, so that one
 code base runs on many radios. The [supported radios](../supported_radios/) page lists them,
-and the [development status](../dev_status/) page shows what works on each.
+with what each needs for M17.
 
 The source code is on [GitHub](https://github.com/OpenRTX/OpenRTX). To put OpenRTX on your
 radio, start with [get started](../get_started/); to work on the firmware, start with the
-[developers' guide](../developers_guide/). News and the community chat are on the
+[developers' guide](https://github.com/OpenRTX/OpenRTX/wiki/developers_guide). News and the community chat are on the
 [get in touch](../get_in_touch/) page.
 
 ![Two of the team lean in to watch a radio on a signal generator in Rambouillet, France, with onlookers around them whose faces are pixelated](./_media/rambouillet_bench.jpg)

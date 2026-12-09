@@ -145,12 +145,10 @@ export async function posts(): Promise<Post[]> {
 }
 
 /**
- * Where reference material for contributors lives: the wiki, once it is set up. Until
- * then this is a placeholder that points at the page's current place on this site, so
- * the links work today and move to the wiki by changing this one function.
- *
- * @param page the page's address under the site's top, such as 'compiling'.
+ * A page of the wiki, where reference material for contributors lives, by its old address
+ * on this site: 'hardware/md380' -> …/wiki/hardware-md380. The wiki is not set up yet, so
+ * these are placeholders; WIKI_URL (astro.config.mjs) moves them all at once.
  */
 export function wiki(page: string): string {
-  return `${top}${page.replace(/^\/+|\/+$/g, '')}/`;
+  return `${__WIKI_URL__}/${page.replace(/^\/+|\/+$/g, '').replaceAll('/', '-')}`;
 }

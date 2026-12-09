@@ -33,6 +33,7 @@ import People from '../../components/home/People.astro';
 import RadioRail from '../../components/home/RadioRail.astro';
 import Section from '../../components/home/Section.astro';
 import Stats from '../../components/home/Stats.astro';
+import { wiki } from '../../home.ts';
 import TeamPhotos from '../../components/home/TeamPhotos.astro';
 
 <Stats />
@@ -50,7 +51,7 @@ import TeamPhotos from '../../components/home/TeamPhotos.astro';
   eyebrow="M17 digital voice"
   title="Talk M17 on a radio that never had it"
   media="screen-mono"
-  more={{ text: 'What works on each radio', href: 'dev_status/' }}
+  more={{ text: 'What works on each radio', href: 'supported_radios/' }}
 >
   M17 receive and transmit work on the MD-UV380, the UHF MD-380, Module 17 and both CS7000-M17 models, and
   receive on the VHF MD-380. Some TYT radios need a [small hardware mod](m17/m17/#hardware-modifications)
@@ -67,7 +68,7 @@ import TeamPhotos from '../../components/home/TeamPhotos.astro';
     ],
   }}
   reverse
-  more={{ text: "Developers' guide", href: 'developers_guide/' }}
+  more={{ text: "Developers' guide", href: wiki('developers_guide') }}
 >
   OpenRTX is GPL-3.0 and written in the open on GitHub. Every change is built by CI, and the{' '}
   <FlasherLink>flasher</FlasherLink>
@@ -105,12 +106,12 @@ import TeamPhotos from '../../components/home/TeamPhotos.astro';
 <CardGrid>
   <LinkCard
     title="Developers' guide"
-    href="developers_guide/"
+    href={wiki('developers_guide')}
     description="How the firmware is put together."
   />
   <LinkCard
     title="Compiling"
-    href="compiling/"
+    href={wiki('compiling')}
     description="Build OpenRTX for a radio or for your computer."
   />
   <LinkCard
