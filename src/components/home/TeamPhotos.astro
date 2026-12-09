@@ -1,0 +1,67 @@
+---
+// Photos of the people behind OpenRTX, at fairs and meetups and off the clock: one large,
+// the rest around it. Each has a caption for everyone and a longer alt for screen readers.
+import { Image } from 'astro:assets';
+import { photo } from '../../home.ts';
+
+// Faces of visitors and passers-by, who did not agree to be shown, are covered with
+// gold pixel blocks before the photos are added here.
+const PHOTOS = [
+  {
+    file: 'hamradio_stand.jpg',
+    caption: 'The OpenRTX stand at Ham Radio, Friedrichshafen',
+    alt: 'The OpenRTX stand at Ham Radio: a smiling ham behind a counter of handhelds running OpenRTX, next to a banner that reads "Free your radio". Faces in the crowd behind are pixelated.',
+  },
+  {
+    file: 'hamradio_visitor.jpg',
+    caption: 'Handing a visitor a radio to try, Friedrichshafen',
+    alt: 'At the OpenRTX stand, a member of the team hands a radio across the counter to a visitor, whose face is pixelated',
+  },
+  {
+    file: 'hamradio2024_table.jpg',
+    caption: 'M17 and OpenRTX at Ham Radio, Friedrichshafen, 2024',
+    alt: 'Two of the team, one in an M17 shirt, talk with visitors over a blue table of radios, circuit boards and OpenRTX stickers. The visitors\' faces are pixelated.',
+  },
+  {
+    file: 'rambouillet_bench.jpg',
+    caption: 'Round the test bench in Rambouillet, France',
+    alt: 'Two of the team lean in to watch a radio on a signal generator, with onlookers around them whose faces are pixelated',
+    position: 'object-[60%_40%]',
+  },
+  {
+    file: 'akihabara_arcade.jpg',
+    caption: 'Off the clock in Akihabara, Tokyo',
+    alt: 'Two members of the team grinning as they play an arcade game side by side',
+    position: 'object-[30%_40%]',
+  },
+];
+
+const shown = PHOTOS.flatMap((p) => {
+  const image = photo(p.file);
+  return image ? [{ ...p, image }] : [];
+});
+---
+
+<ul
+  class="not-content m-0 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-4 md:grid-rows-[repeat(2,14rem)]"
+  data-testid="home-team-photos"
+>
+  {
+    shown.map((p, i) => (
+      <li class:list={['relative h-48 overflow-hidden rounded-box md:h-auto', i === 0 && 'col-span-2 h-72 md:row-span-2']}>
+        <figure class="m-0 h-full">
+          <Image
+            src={p.image}
+            alt={p.alt}
+            widths={i === 0 ? [480, 960, 1440] : [360, 720]}
+            sizes={i === 0 ? '(min-width: 72rem) 34rem, 95vw' : '(min-width: 72rem) 17rem, 48vw'}
+            class:list={['block h-full w-full object-cover', p.position]}
+          />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent px-3 pt-8 pb-2 text-sm text-gray-200">
+            {p.caption}
+          </figcaption>
+        </figure>
+      </li>
+    ))
+  }
+</ul>

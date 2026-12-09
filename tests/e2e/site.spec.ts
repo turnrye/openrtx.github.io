@@ -184,6 +184,11 @@ test('the home page names the people behind OpenRTX and its newest posts', async
   await page.goto('');
   const people = page.getByTestId('home-people');
   for (const call of ['IU2KIN', 'IU2KWO', 'IU2NUO', 'IU2NRO']) await expect(people).toContainText(call);
+  // The team's photos, each with a caption and a description for screen readers.
+  const team = page.getByTestId('home-team-photos');
+  await expect(team.getByRole('img')).toHaveCount(5);
+  await expect(team).toContainText('Ham Radio, Friedrichshafen');
+  for (const img of await team.getByRole('img').all()) expect(await img.getAttribute('alt')).toBeTruthy();
   // Contributors only when the build could ask GitHub, each picture served by the site itself.
   const pictures = page.getByTestId('home-contributors').getByRole('img');
   if ((await pictures.count()) > 0) {
