@@ -2,33 +2,30 @@
 title: "The OpenRTX project"
 ---
 
-OpenRTX is a free and open source firmware for digital ham radios created and maintained by:
+OpenRTX is free and open-source firmware for amateur radios. It was created, and is
+maintained, by:
 
-* Niccolò Izzo IU2KIN n@izzo.sh
-* Silvano Seva IU2KWO silseva@fastwebnet.it
-* Federico Amedeo Izzo IU2NUO federico@izzo.pro
-* Frederik Saraci IU2NRO frederik.saraci@gmail.com
+* Niccolò Izzo IU2KIN
+* Silvano Seva IU2KWO
+* Federico Amedeo Izzo IU2NUO
+* Frederik Saraci IU2NRO
 
-The firmware is designed with a top-down approach with the objectives of modularity, flexibility and high performance.\
-Currently, it targets the following devices:
+Around them is a community of hams and developers who write code, test builds on their own
+radios and meet up to work on it together: at the stand at Ham Radio in Friedrichshafen, at
+hackathons, and on open office-hours calls anyone can join.
 
-* Tytera MD-380/390
-* Tytera MD-UV380/390
-* Tytera TYT MD-9600
-* Radioddity GD-77
-* Baofeng DM-1801
-* M17 project's Module17
-* Talkpod A36Plus MAX
-* Connect Systems CS7000-M17 and CS7000-M17 Plus
+![The OpenRTX stand at Ham Radio, Friedrichshafen: a smiling ham behind a counter of handhelds running OpenRTX, next to a banner that reads "Free your radio". Faces in the crowd behind are pixelated.](./_media/hamradio_stand.jpg)
 
+The firmware is designed top-down, for modularity, flexibility and performance, so that one
+code base runs on many radios. The [supported radios](../supported_radios/) page lists them,
+and the [development status](../dev_status/) page shows what works on each.
 
-The development status of the project is summarised in [this page](../dev_status/), while all the source code is available on the OpenRTX's [GitHub repository](https://github.com/OpenRTX/OpenRTX).
+The source code is on [GitHub](https://github.com/OpenRTX/OpenRTX). To put OpenRTX on your
+radio, start with [get started](../get_started/); to work on the firmware, start with the
+[developers' guide](../developers_guide/). News and the community chat are on the
+[get in touch](../get_in_touch/) page.
 
-A guide on how to flash the firmware on your device is available in [users' guide](../user_guide/) page, while the [developers' page](../developers_guide/) contains information about how to set up the compilation toolchain, as well as some details about the firmware's internal structure.
-
-If you are interested in keeping updated with the latest news or you want to join the community chat, you can find all the coordinates in [dedicated page](../get_in_touch/).
-<br><br>
-
+![Two of the team lean in to watch a radio on a signal generator in Rambouillet, France, with onlookers around them whose faces are pixelated](./_media/rambouillet_bench.jpg)
 
 #### Acknowledgments:
 
